@@ -5,7 +5,7 @@ from django.contrib import admin
 from django import forms as django_forms
 from django.conf import settings
 from wildlifecompliance.components.main import models, forms
-from wildlifecompliance.components.main.models import SanctionOutcomeWordTemplate, FileExtensionWhitelist, Document 
+from wildlifecompliance.components.main.models import SanctionOutcomeWordTemplate, FileExtensionWhitelist, Document, JobQueue
 from wildlifecompliance.components.main.utils import to_local_tz
 #from reversion.admin import VersionAdmin
 from ledger_api_client.ledger_models import EmailUserRO as EmailUser
@@ -224,3 +224,32 @@ class WildlifeSystemGroupAdmin(admin.ModelAdmin):
     search_fields = ('id','name')
     inlines = [WildlifeSystemGroupUserInline]
     form = WildlifeSystemPermissionForm
+
+@admin.register(JobQueue)
+class JobQueueAdmin(admin.ModelAdmin):
+    list_display = [
+        'id',
+        'user',
+        'job_cmd',
+        'status',
+        'created',
+        'processed_dt',
+    ]
+    readonly_fields = [
+        'id',
+        'job_cmd',
+        #'status',
+        'parameters_json',
+        'processed_dt',
+        'user',
+        'created',
+        'system_id',
+    ]
+    list_filter = ['status']
+    ordering = ['-id', ]
+
+    def has_add_permission(self, request):
+        return False
+    
+    def has_delete_permission(self, request, obj=None):
+        return False
