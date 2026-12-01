@@ -400,7 +400,7 @@ class LicenceFeeSuccessView(TemplateView):
 
     def get(self, request, *args, **kwargs):
         print("LicenceSuccessView")
-        
+        session_activity = None
         try:
             
             if 'token_payment_session' in request.session:
@@ -418,7 +418,11 @@ class LicenceFeeSuccessView(TemplateView):
                     id=session_activity.application_id
                 )
 
-            invoice_ref = ActivityInvoice.objects.filter(activity__application=application).order_by('invoice_datetime').last().invoice_reference
+            try:
+                invoice_ref = ActivityInvoice.objects.filter(activity__application=application).order_by('invoice_datetime').last().invoice_reference
+            except:
+                invoice_ref = request.GET.get("invoice")
+
             authorised = False
             user = request.user
             if is_wildlife_compliance_officer(request):
@@ -442,7 +446,7 @@ class LicenceFeeSuccessView(TemplateView):
         except Exception as e:
             print(e)
             logger.error('LicenceFeeSuccessView.get() AppID {0} - {1}'.format(
-                session_activity.application_id, e
+                session_activity.application_id if session_activity else None, e
             ))
             delete_session_activity(request.session)
             return redirect(reverse('external'))
