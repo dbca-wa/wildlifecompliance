@@ -1,7 +1,7 @@
 import logging
 import os
 from django.conf import settings
-from docxtpl import DocxTemplate
+from docform import DocxTemplate
 from wildlifecompliance.components.main.models import SanctionOutcomeWordTemplate
 from wildlifecompliance.components.sanction_outcome.models import AllegedCommittedOffence
 from wildlifecompliance.components.main.utils import (

@@ -69,7 +69,7 @@ phonenumbers==8.12.15
 django-treebeard==4.3.1
 #django-ckeditor
 python-docx==0.8.10
-docxtpl==0.11.3
+docform>=1.1.0
 django-multiselectfield==0.1.12
 whitenoise==5.3.0
 git+https://github.com/dbca-wa/django-media-serv.git#egg=django_media_serv
